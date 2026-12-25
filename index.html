@@ -221,12 +221,13 @@ function mostrarAba(aba){
 }
 function renderPrecos(){
     const t=document.getElementById('pricingTable'); t.innerHTML='';
+    const links = ["esmaltacao-gel.html","banho-gel.html","alongamento-gel.html","alongamento-fibra.html","manutencao.html","pe.html","mao.html","pe-e-mao.html","sobrancelha.html","sobrancelha-henna.html"];
     precos.forEach((p,i)=>{
         const d=descontos[i];
         const row=document.createElement('div'); row.className='price-row';
         row.innerHTML = d 
-            ? `<span>${p.nome}<span class="promo-tag">PROMOÇÃO</span></span><span><span class="price-original">R$ ${p.valor}</span><span class="price-new">R$ ${d}</span></span>`
-            : `<span>${p.nome}</span><span class="price-new">R$ ${p.valor}</span>`;
+            ? `<span>${p.nome}<span class="promo-tag">PROMOÇÃO</span></span><span><span class="price-original">R$ ${p.valor}</span><span class="price-new">R$ ${d}</span> <a href="${links[i]}" style="color:#dfb15b;margin-left:10px;font-size:0.85rem;text-decoration:none">Detalhes</a></span>`
+            : `<span>${p.nome}</span><span class="price-new">R$ ${p.valor} <a href="${links[i]}" style="color:#dfb15b;margin-left:10px;font-size:0.85rem;text-decoration:none">Detalhes</a></span>`;
         t.appendChild(row);
     });
     document.querySelectorAll('.price-row,.review-card').forEach(el=>{
