@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaylopesnail | Nail Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg:#0b0b0b; --card:#141414; --gold:#dfb15b; --gold-light:#f3d48c; --text:#f1f1f1; --muted:#b5b5b5; }
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
+        body{background:var(--bg);color:var(--text);overflow-x:hidden}
+        header{position:fixed;top:0;left:0;width:100%;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:18px 40px;z-index:1000;border-bottom:1px solid rgba(223,177,91,.2)}
+        .logo-text{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold-light);text-transform:lowercase}
+        nav ul{display:flex;list-style:none;gap:28px}
+        nav a{color:var(--text);text-decoration:none;font-weight:500;transition:.3s}
+        nav a:hover{color:var(--gold)}
+        .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:140px 20px 80px;background:radial-gradient(circle at center,#1a160d 0%,var(--bg) 70%)}
+        .hero h1{font-family:'Playfair Display',serif;font-size:72px;color:var(--gold-light);margin-bottom:16px;line-height:1.1}
+        .hero p{color:var(--muted);max-width:700px;margin:0 auto 32px;font-size:1.15rem;text-align:center;}
+        .btn-whatsapp{background:linear-gradient(135deg,var(--gold),#997428);color:#0b0b0b;padding:14px 32px;border-radius:30px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+        .about-section{padding:90px 40px;background:#0f0f0f}
+        .about-container{display:flex;max-width:1000px;margin:0 auto;background:var(--card);border:1px solid rgba(223,177,91,.3);border-radius:20px;overflow:hidden;flex-wrap:wrap}
+        .about-image-box{flex:1;min-width:280px;min-height:420px}
+        .about-image-box img{width:100%;height:100%;object-fit:cover}
+        .about-content{flex:1.2;padding:40px}
+        .about-content h2{font-family:'Playfair Display',serif;font-size:32px;color:var(--gold-light);margin-bottom:16px}
+        .carousel-section{padding:100px 20px;text-align:center}
+        .carousel-section h2{font-family:'Playfair Display',serif;font-size:36px;color:var(--gold-light)}
+        .scene{width:240px;height:320px;margin:40px auto;perspective:1200px}
+        .carousel{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 22s linear infinite}
+        .carousel:hover{animation-play-state:paused}
+        .carousel__cell{position:absolute;width:240px;height:320px;border-radius:15px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 25px rgba(223,177,91,.4)}
+        .carousel__cell img{width:100%;height:100%;object-fit:cover}
+        @keyframes spin{to{transform:rotateY(-360deg)}}
+        .carousel__cell:nth-child(1){transform:rotateY(0deg) translateZ(320px)}
+        .carousel__cell:nth-child(2){transform:rotateY(90deg) translateZ(320px)}
+        .carousel__cell:nth-child(3){transform:rotateY(180deg) translateZ(320px)}
+        .carousel__cell:nth-child(4){transform:rotateY(270deg) translateZ(320px)}
+        .pricing-section{padding:90px 20px;background:#111}
+        .pricing-section h2{font-family:'Playfair Display',serif;font-size:36px;color:var(--gold-light);text-align:center;margin-bottom:36px}
+        .pricing-table{max-width:700px;margin:0 auto;background:var(--card);border:1px solid var(--gold);border-radius:15px;overflow:hidden}
+        .price-row{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid rgba(223,177,91,.1);transition:transform .15s}
+        .price-row:last-child{border-bottom:none}
+        .price-original{text-decoration:line-through;color:#888;margin-right:8px}
+        .price-new{color:var(--gold);font-weight:700}
+        .promo-tag{background:#e11d48;color:#fff;font-size:.7rem;padding:3px 8px;border-radius:20px;margin-left:8px}
+        .reviews-section{padding:90px 20px;text-align:center}
+        .reviews-section h2{font-family:'Playfair Display',serif;font-size:36px;color:var(--gold-light);margin-bottom:36px}
+        .reviews-grid{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+        .review-card{background:var(--card);border:1px solid rgba(223,177,91,.3);padding:24px;border-radius:12px;width:320px;text-align:left;transition:transform .15s}
+        .review-stars{color:var(--gold);margin-bottom:8px}
+        .contact-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:40px 0;padding:0 20px}
+        .contact-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600;transition:.3s;border:2px solid transparent}
+        .contact-btn.whatsapp{background:#25D366;color:#fff}
+        .contact-btn.instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+        .contact-btn.phone{background:transparent;color:var(--gold);border-color:var(--gold)}
+        .contact-btn.location{background:transparent;color:#60a5fa;border-color:#60a5fa}
+        .contact-btn:hover{transform:translateY(-3px);box-shadow:0 0 20px currentColor}
+        footer{background:#050505;padding:36px 20px;text-align:center;border-top:1px solid rgba(223,177,91,.2);color:var(--muted)}
+        .admin-toggle{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#000;border:none;padding:12px 18px;border-radius:50px;cursor:pointer;font-weight:700;z-index:999}
+        .admin-panel{position:fixed;bottom:80px;right:20px;background:#1a1a1a;border:1px solid var(--gold);border-radius:16px;padding:18px;width:340px;max-height:80vh;overflow-y:auto;display:none;z-index:999}
+        .admin-panel.ativo{display:block}
+        .admin-panel h3{color:var(--gold-light);margin-bottom:12px}
+        .admin-panel input,.admin-panel select{width:100%;padding:8px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;margin:6px 0}
+        .admin-panel button{width:100%;padding:10px;background:var(--gold);border:none;border-radius:8px;font-weight:700;cursor:pointer;margin-top:8px}
+        .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}
+        .cal-day{padding:8px;text-align:center;border-radius:6px;cursor:pointer;font-size:.85rem}
+        .cal-day:hover{background:#333}
+        .cal-day.hoje{background:var(--gold);color:#000;font-weight:700}
+        .horario-slot{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #333;font-size:.85rem}
+        @media(max-width:768px){header{padding:14px 20px}nav ul{display:none}.hero h1{font-size:42px}.scene{width:180px;height:240px}.carousel__cell{width:180px;height:240px}}
+    </style>
+</head>
+<body>
+<header>
+    <span class="logo-text">kaylopesnail</span>
+    <nav><ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Quem Sou Eu</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#precos">Preços</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+    </ul></nav>
+</header>
+
+<section id="inicio" class="hero" style="position:relative;overflow:hidden">
+    <canvas id="snowCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"></canvas>
+    <div style="position:relative;z-index:2">
+    <h1>Transformando Unhas<br>em Obras</h1>
+    <p>Especialista em alongamentos e unhas perfeitas. Eleve sua autoestima com um atendimento exclusivo e personalizado.</p>
+    <a href="https://wa.me/5542998663126" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Agendar pelo WhatsApp</a>
+</div>
+</section>
+
+<section id="sobre" class="about-section">
+    <div class="about-container">
+        <div class="about-image-box"><img src="foto-kayane-limpa.jpg" alt="Kayane Lopes"></div>
+        <div class="about-content">
+            <h2>Quem sou eu?</h2>
+            <p><strong>Kayane Lopes</strong> tem 24 anos, atende em Ponta Grossa - PR e é apaixonada pelo universo das unhas e por transformar a autoestima de suas clientes há mais de 4 anos.</p>
+            <p>Extremamente detalhista, cada procedimento é feito com muito amor, capricho e dedicação.</p>
+            <p><em>"Mais do que fazer unhas, meu propósito é realçar a sua beleza."</em></p>
+        </div>
+    </div>
+</section>
+
+<section id="portfolio" class="carousel-section">
+    <h2>Nossos Trabalhos</h2>
+    <p>Acompanhe o carrossel em 3D com os trabalhos realizados</p>
+    <div class="scene"><div class="carousel">
+        <div class="carousel__cell"><img src="unhas-natal.png" alt="Natal"></div>
+        <div class="carousel__cell"><img src="unhas-amarelas.png" alt="Amarelas"></div>
+        <div class="carousel__cell"><img src="unhas-vermelhas.png" alt="Vermelhas"></div>
+        <div class="carousel__cell"><img src="unhas-pretas.png" alt="Pretas"></div>
+    </div></div>
+</section>
+
+<section id="precos" class="pricing-section">
+    <h2>Tabela de Preços</h2>
+    <div class="pricing-table" id="pricingTable"></div>
+</section>
+
+<section id="avaliacoes" class="reviews-section">
+    <h2>O que dizem nossas clientes</h2>
+    <div class="reviews-grid">
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>"Simplesmente a melhor Nail Designer da região! O alongamento dura muito e o acabamento é impecável. Super recomendo!"</p><span style="color:var(--gold-light);font-weight:600">— Jéssica Mendes</span></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>"Atendimento maravilhoso, muito cuidadosa e detalhista. Minhas unhas nunca estiveram tão lindas e fortes. Nota 10!"</p><span style="color:var(--gold-light);font-weight:600">— Camila Souza</span></div>
+        <div class="review-card"><div class="review-stars">★★★★★</div><p>"Profissional nota mil! Pontual, ambiente super agradável e o trabalho com fibra de vidro ficou perfeito e super natural."</p><span style="color:var(--gold-light);font-weight:600">— Bruna Oliveira</span></div>
+    </div>
+</section>
+
+<div class="contact-buttons">
+    <a href="https://wa.me/5542998663126" class="contact-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    <a href="https://instagram.com/kaylopesnail" class="contact-btn instagram"><i class="fab fa-instagram"></i> @kaylopesnail</a>
+    <a href="tel:+5542998663126" class="contact-btn phone"><i class="fas fa-phone"></i> (42) 99866-3126</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Artemis+183+Chapada+Ponta+Grossa+PR" target="_blank" class="contact-btn location"><i class="fas fa-map-marker-alt"></i> Como Chegar</a>
+</div>
+
+<footer><p>&copy; 2026 <span style="color:var(--gold)">kaylopesnail</span> — Todos os direitos reservados.</p></footer>
+
+<button class="admin-toggle" onclick="abrirAdmin()">Admin</button>
+<div class="admin-panel" id="adminPanel">
+    <div id="loginBox">
+        <h3>Login Admin</h3>
+        <input type="password" id="senhaAdmin" placeholder="Senha">
+        <button onclick="fazerLogin()">Entrar</button>
+    </div>
+    <div id="painelConteudo" style="display:none">
+        <h3>Painel Admin</h3>
+        <button onclick="mostrarAba('descontos')">Descontos</button>
+        <button onclick="mostrarAba('agenda')" style="background:#444">Agenda</button>
+        <div id="abaDescontos">
+            <label>Serviço</label>
+            <select id="adminServico">
+                <option value="0">Esmaltação em Gel</option>
+                <option value="1">Banho de Gel</option>
+                <option value="2">Alongamento em Gel</option>
+                <option value="3">Alongamento na Fibra</option>
+                <option value="4">Manutenção</option>
+                <option value="5">Pé</option>
+                <option value="6">Mão</option>
+                <option value="7">Pé e Mão</option>
+                <option value="8">Sobrancelha</option>
+                <option value="9">Sobrancelha com Henna</option>
+            </select>
+            <input type="number" id="adminPreco" placeholder="Novo preço">
+            <button onclick="aplicarDesconto()">Aplicar Desconto</button>
+            <button onclick="removerDescontos()" style="background:#555">Remover Todos</button>
+        </div>
+        <div id="abaAgenda" style="display:none">
+            <h4 style="margin:12px 0 6px;color:var(--gold-light)">Agenda</h4>
+            <div id="calendario"></div>
+            <div id="horariosDia"></div>
+            <input type="text" id="nomeCliente" placeholder="Nome da cliente">
+            <input type="time" id="horaCliente">
+            <button onclick="salvarAgendamento()">Salvar Horário</button>
+        </div>
+        <button onclick="sairAdmin()" style="background:#666;margin-top:12px">Sair</button>
+    </div>
+</div>
+
+<script>
+const SENHA = "kaylopesnail24";
+const precos = [
+    {nome:"Esmaltação em Gel",valor:40},{nome:"Banho de Gel",valor:70},
+    {nome:"Alongamento em Gel",valor:100},{nome:"Alongamento na Fibra",valor:120},
+    {nome:"Manutenção do Alongamento",valor:70},{nome:"Pé",valor:35},
+    {nome:"Mão",valor:30},{nome:"Pé e Mão",valor:60},
+    {nome:"Sobrancelha",valor:20},{nome:"Sobrancelha com Henna",valor:30}
+];
+let descontos = JSON.parse(localStorage.getItem('kayaneDescontos')||'{}');
+let agenda = JSON.parse(localStorage.getItem('kayaneAgenda')||'{}');
+let logado = false;
+let diaSelecionado = null;
+
+function abrirAdmin(){
+    document.getElementById('adminPanel').classList.toggle('ativo');
+    if(!logado){
+        document.getElementById('loginBox').style.display='block';
+        document.getElementById('painelConteudo').style.display='none';
+    }
+}
+function fazerLogin(){
+    if(document.getElementById('senhaAdmin').value===SENHA){
+        logado=true;
+        document.getElementById('loginBox').style.display='none';
+        document.getElementById('painelConteudo').style.display='block';
+        renderCalendario();
+        if(Notification.permission!=='granted') Notification.requestPermission();
+    }else alert('Senha incorreta');
+}
+function sairAdmin(){
+    logado=false;
+    document.getElementById('adminPanel').classList.remove('ativo');
+    document.getElementById('senhaAdmin').value='';
+}
+function mostrarAba(aba){
+    document.getElementById('abaDescontos').style.display = aba==='descontos'?'block':'none';
+    document.getElementById('abaAgenda').style.display = aba==='agenda'?'block':'none';
+}
+function renderPrecos(){
+    const t=document.getElementById('pricingTable'); t.innerHTML='';
+    precos.forEach((p,i)=>{
+        const d=descontos[i];
+        const row=document.createElement('div'); row.className='price-row';
+        row.innerHTML = d 
+            ? `<span>${p.nome}<span class="promo-tag">PROMOÇÃO</span></span><span><span class="price-original">R$ ${p.valor}</span><span class="price-new">R$ ${d}</span></span>`
+            : `<span>${p.nome}</span><span class="price-new">R$ ${p.valor}</span>`;
+        t.appendChild(row);
+    });
+    document.querySelectorAll('.price-row,.review-card').forEach(el=>{
+        el.onmousemove=e=>{
+            const r=el.getBoundingClientRect();
+            const x=e.clientX-r.left, y=e.clientY-r.top;
+            el.style.transform=`perspective(800px) rotateX(${(y-r.height/2)/18}deg) rotateY(${(r.width/2-x)/18}deg) scale(1.02)`;
+        };
+        el.onmouseleave=()=>el.style.transform='';
+    });
+}
+function aplicarDesconto(){
+    if(!logado)return;
+    const i=document.getElementById('adminServico').value;
+    const v=document.getElementById('adminPreco').value;
+    if(!v)return alert('Digite o preço');
+    descontos[i]=parseInt(v);
+    localStorage.setItem('kayaneDescontos',JSON.stringify(descontos));
+    renderPrecos();
+}
+function removerDescontos(){
+    if(!logado)return;
+    descontos={}; localStorage.removeItem('kayaneDescontos'); renderPrecos();
+}
+function renderCalendario(){
+    const hoje=new Date(2026,11,21); // 21/12/2026
+    const cal=document.getElementById('calendario');
+    cal.innerHTML='<div style="grid-column:span 7;text-align:center;margin-bottom:6px;color:var(--gold-light)">Dezembro 2026</div>';
+    const grid=document.createElement('div'); grid.className='cal-grid';
+    for(let d=1;d<=31;d++){
+        const div=document.createElement('div'); div.className='cal-day';
+        if(d===21) div.classList.add('hoje');
+        div.textContent=d;
+        div.onclick=()=>selecionarDia(d);
+        grid.appendChild(div);
+    }
+    cal.appendChild(grid);
+}
+function selecionarDia(d){
+    diaSelecionado=`2026-12-${String(d).padStart(2,'0')}`;
+    const lista=agenda[diaSelecionado]||[];
+    const div=document.getElementById('horariosDia');
+    div.innerHTML=`<strong>Dia ${d}/12</strong>`;
+    if(lista.length===0) div.innerHTML+='<p style="color:#888;font-size:.85rem">Nenhum horário</p>';
+    else lista.forEach(h=>div.innerHTML+=`<div class="horario-slot"><span>${h.hora} - ${h.nome}</span></div>`);
+}
+function salvarAgendamento(){
+    if(!logado||!diaSelecionado)return alert('Selecione um dia');
+    const nome=document.getElementById('nomeCliente').value.trim();
+    const hora=document.getElementById('horaCliente').value;
+    if(!nome||!hora)return alert('Preencha nome e hora');
+    if(!agenda[diaSelecionado]) agenda[diaSelecionado]=[];
+    agenda[diaSelecionado].push({nome,hora});
+    localStorage.setItem('kayaneAgenda',JSON.stringify(agenda));
+    selecionarDia(parseInt(diaSelecionado.split('-')[2]));
+    document.getElementById('nomeCliente').value='';
+    alert('Horário salvo!');
+}
+setInterval(()=>{
+    if(Notification.permission!=='granted')return;
+    const agora=new Date();
+    const chave=`${agora.getFullYear()}-${String(agora.getMonth()+1).padStart(2,'0')}-${String(agora.getDate()).padStart(2,'0')}`;
+    const horarios=agenda[chave]||[];
+    const hh=String(agora.getHours()).padStart(2,'0')+':'+String(agora.getMinutes()).padStart(2,'0');
+    horarios.forEach(h=>{
+        if(h.hora===hh && !h.notificado){
+            new Notification('Kaylopesnail',{body:`Horário de ${h.nome} agora!`});
+            h.notificado=true;
+            localStorage.setItem('kayaneAgenda',JSON.stringify(agenda));
+        }
+    });
+},30000);
+renderPrecos();
+</script>
+
+<script>
+(function(){
+  const canvas = document.getElementById('snowCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+  const color = '#ECFF4BAB';
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    flakes = [];
+    for(let i=0;i<160;i++){
+      flakes.push({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        r: Math.random()*3+1,
+        vy: Math.random()*1.8+0.6,
+        vx: Math.random()*0.8-0.4,
+        phase: Math.random()*Math.PI*2,
+        alpha: Math.random()*0.6+0.3
+      });
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = color;
+    flakes.forEach(f=>{
+      ctx.globalAlpha = f.alpha;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+  function loop(){
+    flakes.forEach(f=>{
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(Date.now()*0.001 + f.phase)*0.4;
+      if(f.y > H) { f.y = -5; f.x = Math.random()*W; }
+      if(f.x > W) f.x = 0;
+      if(f.x < 0) f.x = W;
+    });
+    draw();
+    requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  loop();
+})();
+</script>
+
+</body>
+</html>
