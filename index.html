@@ -70,6 +70,8 @@
         .cal-day.hoje{background:var(--gold);color:#000;font-weight:700}
         .horario-slot{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #333;font-size:.85rem}
         @media(max-width:768px){header{padding:14px 20px}nav ul{display:none}.hero h1{font-size:42px}.scene{width:180px;height:240px}.carousel__cell{width:180px;height:240px}}
+        .btn-detalhes{display:inline-block;margin-left:12px;padding:6px 14px;border:1px solid #dfb15b;border-radius:50px;color:#dfb15b;font-size:0.8rem;text-decoration:none;transition:all 0.3s;}
+        .btn-detalhes:hover{background:rgba(223,177,91,0.15);box-shadow:0 0 12px #dfb15b,0 0 24px rgba(223,177,91,0.4);color:#fff;}
     </style>
 </head>
 <body>
@@ -189,8 +191,11 @@ const precos = [
     {nome:"Mão",valor:30},{nome:"Pé e Mão",valor:60},
     {nome:"Sobrancelha",valor:20},{nome:"Sobrancelha com Henna",valor:30}
 ];
-let descontos = JSON.parse(localStorage.getItem('kayaneDescontos')||'{}');
-let agenda = JSON.parse(localStorage.getItem('kayaneAgenda')||'{}');
+function safeGet(key, def){try{return JSON.parse(localStorage.getItem(key)||def);}catch(e){return JSON.parse(def);}}
+function safeSet(key, val){try{localStorage.setItem(key, JSON.stringify(val));}catch(e){}}
+function safeRemove(key){try{localStorage.removeItem(key);}catch(e){}}
+let descontos = safeGet('kayaneDescontos','{}');
+let agenda = safeGet('kayaneAgenda','{}');
 let logado = false;
 let diaSelecionado = null;
 
@@ -226,8 +231,8 @@ function renderPrecos(){
         const d=descontos[i];
         const row=document.createElement('div'); row.className='price-row';
         row.innerHTML = d 
-            ? `<span>${p.nome}<span class="promo-tag">PROMOÇÃO</span></span><span><span class="price-original">R$ ${p.valor}</span><span class="price-new">R$ ${d}</span> <a href="${links[i]}" style="color:#dfb15b;margin-left:10px;font-size:0.85rem;text-decoration:none">Detalhes</a></span>`
-            : `<span>${p.nome}</span><span class="price-new">R$ ${p.valor} <a href="${links[i]}" style="color:#dfb15b;margin-left:10px;font-size:0.85rem;text-decoration:none">Detalhes</a></span>`;
+            ? `<span>${p.nome}<span class="promo-tag">PROMOÇÃO</span></span><span><span class="price-original">R$ ${p.valor}</span><span class="price-new">R$ ${d}</span> <a href="${links[i]}" class="btn-detalhes">Detalhes</a></span>`
+            : `<span>${p.nome}</span><span class="price-new">R$ ${p.valor} <a href="${links[i]}" class="btn-detalhes">Detalhes</a></span>`;
         t.appendChild(row);
     });
     document.querySelectorAll('.price-row,.review-card').forEach(el=>{
@@ -245,12 +250,12 @@ function aplicarDesconto(){
     const v=document.getElementById('adminPreco').value;
     if(!v)return alert('Digite o preço');
     descontos[i]=parseInt(v);
-    localStorage.setItem('kayaneDescontos',JSON.stringify(descontos));
+    safeSet('kayaneDescontos', descontos);
     renderPrecos();
 }
 function removerDescontos(){
     if(!logado)return;
-    descontos={}; localStorage.removeItem('kayaneDescontos'); renderPrecos();
+    descontos={}; safeRemove('kayaneDescontos'); renderPrecos();
 }
 function renderCalendario(){
     const hoje=new Date(2026,11,21); // 21/12/2026
@@ -281,7 +286,7 @@ function salvarAgendamento(){
     if(!nome||!hora)return alert('Preencha nome e hora');
     if(!agenda[diaSelecionado]) agenda[diaSelecionado]=[];
     agenda[diaSelecionado].push({nome,hora});
-    localStorage.setItem('kayaneAgenda',JSON.stringify(agenda));
+    safeSet('kayaneAgenda', agenda);
     selecionarDia(parseInt(diaSelecionado.split('-')[2]));
     document.getElementById('nomeCliente').value='';
     alert('Horário salvo!');
@@ -296,7 +301,7 @@ setInterval(()=>{
         if(h.hora===hh && !h.notificado){
             new Notification('Kaylopesnail',{body:`Horário de ${h.nome} agora!`});
             h.notificado=true;
-            localStorage.setItem('kayaneAgenda',JSON.stringify(agenda));
+            safeSet('kayaneAgenda', agenda);
         }
     });
 },30000);
