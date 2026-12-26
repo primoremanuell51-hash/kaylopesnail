@@ -262,65 +262,10 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 <script>
-const detalhes = {
-  'Esmaltação em Gel': `<p>A esmaltação em gel é um procedimento que utiliza esmaltes específicos em gel, que precisam ser curados na cabine LED/UV para secar e endurecer. Ela proporciona unhas com brilho intenso, acabamento uniforme e maior durabilidade.</p>
-  <h3>Como é feito</h3>
-  <ol>
-    <li><strong>Higienização:</strong> limpeza das mãos e unhas.</li>
-    <li><strong>Preparação das unhas:</strong> lixar, ajustar o formato e preparar a superfície natural.</li>
-    <li><strong>Cuticulagem:</strong> remoção das cutículas.</li>
-    <li><strong>Preparadores:</strong> aplicação dos produtos para preparação e aderência.</li>
-    <li><strong>Base em gel:</strong> aplicação de uma camada fina e cura na cabine.</li>
-    <li><strong>Esmaltação:</strong> aplicação das camadas de esmalte em gel, curando após cada camada.</li>
-    <li><strong>Finalização:</strong> top coat, cura e limpeza da camada pegajosa.</li>
-    <li><strong>Hidratação:</strong> finalização com óleo de cutículas.</li>
-  </ol>
-  <p><strong>Cuidados importantes:</strong> a preparação não deve afinar nem danificar a unha natural. Os produtos não devem entrar em contato com a pele. A remoção deve ser feita corretamente, sem arrancar ou descascar o gel.</p>`,
-  'Banho de Gel': `<p>O banho de gel é um procedimento realizado sobre as unhas naturais, utilizando produtos específicos para criar uma camada de proteção e resistência, sem alterar significativamente o comprimento natural das unhas. É ideal para quem deseja manter as próprias unhas, mas precisa de mais resistência e estrutura.</p>
-  <h3>Para que serve?</h3>
-  <ul>
-    <li>Proporcionar maior resistência às unhas naturais.</li>
-    <li>Ajudar a evitar quebras e lascas.</li>
-    <li>Criar uma camada protetora sobre a unha.</li>
-    <li>Auxiliar na manutenção de unhas que apresentam dificuldade para crescer.</li>
-  </ul>
-  <h3>Como é feito</h3>
-  <ol>
-    <li>Higienização das mãos e unhas.</li>
-    <li>Preparação: lixamento técnico e ajuste do formato.</li>
-    <li>Cuticulagem.</li>
-    <li>Aplicação de preparadores (desidratador e primer).</li>
-    <li>Aplicação da base e cura na cabine.</li>
-    <li>Construção da camada de gel sobre a unha natural.</li>
-    <li>Cura na cabine.</li>
-    <li>Lixamento técnico e finalização com top coat.</li>
-  </ol>`,
-  'Alongamento em Gel': `<p>O alongamento em gel é uma técnica utilizada para aumentar o comprimento das unhas naturais, criando unhas artificiais com estrutura, resistência e acabamento natural ou personalizado. É realizado com gel construtor, utilizando molde ou tips.</p>
-  <h3>Para que serve?</h3>
-  <ul>
-    <li>Aumentar o comprimento das unhas naturais.</li>
-    <li>Corrigir diferenças de tamanho entre as unhas.</li>
-    <li>Proporcionar formato e estrutura personalizados.</li>
-    <li>Permitir unhas mais compridas mesmo com unhas curtas.</li>
-  </ul>
-  <h3>Como é feito</h3>
-  <ol>
-    <li>Higienização das mãos e unhas.</li>
-    <li>Preparação das unhas naturais e cuticulagem.</li>
-    <li>Aplicação de preparadores.</li>
-    <li>Adaptação do molde ou tip.</li>
-    <li>Construção com gel construtor.</li>
-    <li>Cura na cabine LED/UV.</li>
-    <li>Construção do ápice e pontos de tensão.</li>
-    <li>Lixamento técnico e esmaltação.</li>
-    <li>Finalização com top coat e hidratação.</li>
-  </ol>`
-};
-
 const servicos = [
-  {nome:'Esmaltação em Gel', preco:'R$ 45'},
-  {nome:'Banho de Gel', preco:'R$ 55'},
-  {nome:'Alongamento em Gel', preco:'R$ 90'},
+  {nome:'Esmaltação em Gel', preco:'R$ 45', link:'esmaltacao-gel.html'},
+  {nome:'Banho de Gel', preco:'R$ 55', link:'banho-gel.html'},
+  {nome:'Alongamento em Gel', preco:'R$ 90', link:'alongamento-gel.html'},
   {nome:'Alongamento em Fibra', preco:'R$ 100', link:'alongamento-fibra.html'},
   {nome:'Manutenção', preco:'R$ 50', link:'manutencao.html'},
   {nome:'Pé', preco:'R$ 40', link:'pe.html'},
@@ -337,7 +282,7 @@ function renderPrecos(){
     <div class="price-row">
       <span class="service-name">${s.nome}</span>
       <div class="price-actions">
-        <button class="btn-detalhes" onclick="abrirDetalhe('${s.nome}')">Detalhes</button>
+        <a href="${s.link}" class="btn-detalhes">Detalhes</a>
         <span class="price-new">${s.preco}</span>
       </div>
     </div>
@@ -487,27 +432,6 @@ function renderAgenda(){
 document.getElementById('agendaData')?.addEventListener('change', renderAgenda);
 </script>
 
-
-<div id="modalDetalhe" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;overflow-y:auto;padding:40px 20px">
-  <div style="max-width:640px;margin:0 auto;background:#141414;border:1px solid #dfb15b;border-radius:16px;padding:28px;position:relative">
-    <button onclick="fecharDetalhe()" style="position:absolute;top:12px;right:12px;background:none;border:none;color:#dfb15b;font-size:1.5rem;cursor:pointer">✕</button>
-    <h2 id="modalTitulo" style="font-family:'Playfair Display',serif;color:#f3d48c;margin-bottom:16px"></h2>
-    <div id="modalConteudo" style="color:#b5b5b5;line-height:1.7"></div>
-    <a href="https://wa.me/5542998663126" style="display:inline-block;margin-top:20px;padding:12px 28px;background:linear-gradient(135deg,#dfb15b,#997428);color:#0b0b0b;border-radius:30px;text-decoration:none;font-weight:700">Agendar pelo WhatsApp</a>
-  </div>
-</div>
-<script>
-function abrirDetalhe(nome){
-  document.getElementById('modalTitulo').textContent = nome;
-  document.getElementById('modalConteudo').innerHTML = detalhes[nome] || '<p>Em breve.</p>';
-  document.getElementById('modalDetalhe').style.display = 'block';
-  document.body.style.overflow = 'hidden';
-}
-function fecharDetalhe(){
-  document.getElementById('modalDetalhe').style.display = 'none';
-  document.body.style.overflow = '';
-}
-</script>
 
 </body>
 </html>
