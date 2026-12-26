@@ -69,10 +69,22 @@
         .cal-day:hover{background:#333}
         .cal-day.hoje{background:var(--gold);color:#000;font-weight:700}
         .horario-slot{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #333;font-size:.85rem}
-        @media(max-width:768px){header{padding:14px 20px}nav ul{display:none}.hero h1{font-size:42px}.scene{width:180px;height:240px}.carousel__cell{width:180px;height:240px}}
+        @media(max-width:768px){
+  header{padding:14px 20px}
+  nav ul{display:none}
+  .hero h1{font-size:42px}
+  .scene{width:180px;height:240px}
+  .carousel__cell{width:180px;height:240px}
+  .price-row{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
+  .price-row span:last-child{width:100%;display:flex;justify-content:space-between;align-items:center}
+  .btn-detalhes{margin-left:0;margin-top:4px}
+}
         .btn-detalhes{display:inline-block;margin-left:12px;padding:6px 14px;border:1px solid #dfb15b;border-radius:50px;color:#dfb15b;font-size:0.8rem;text-decoration:none;transition:all 0.3s;}
         .btn-detalhes:hover{background:rgba(223,177,91,0.15);box-shadow:0 0 12px #dfb15b,0 0 24px rgba(223,177,91,0.4);color:#fff;}
-    </style>
+    
+        .hero h1 span{display:inline-block;opacity:0;animation:letterIn 0.6s forwards}
+        @keyframes letterIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
 </head>
 <body>
 <header>
@@ -89,7 +101,22 @@
 <section id="inicio" class="hero" style="position:relative;overflow:hidden">
     <canvas id="snowCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1"></canvas>
     <div style="position:relative;z-index:2">
-    <h1>Transformando Unhas<br>em Obras</h1>
+    <h1 id="heroTitle">Transformando Unhas<br>em Obras</h1>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const h=document.getElementById('heroTitle');
+  const text=h.innerHTML;
+  let html='', delay=0;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(c==='<'){html+=text.slice(i);break;}
+    if(c===' '){html+=' ';continue;}
+    html+=`<span style="animation-delay:${delay}s">${c}</span>`;
+    delay+=0.04;
+  }
+  h.innerHTML=html;
+});
+</script>
     <p>Especialista em alongamentos e unhas perfeitas. Eleve sua autoestima com um atendimento exclusivo e personalizado.</p>
     <a href="https://wa.me/5542998663126" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> Agendar pelo WhatsApp</a>
 </div>
