@@ -11,7 +11,7 @@
         *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth}
         body{background:var(--bg);color:var(--text);overflow-x:hidden}
         header{position:fixed;top:0;left:0;width:100%;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:18px 40px;z-index:1000;border-bottom:1px solid rgba(223,177,91,.2)}
-        .logo-text{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold-light);text-transform:lowercase}
+        .logo-text{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--gold-light);text-transform:uppercase;letter-spacing:1px}
         nav ul{display:flex;list-style:none;gap:28px}
         nav a{color:var(--text);text-decoration:none;font-weight:500;transition:.3s}
         nav a:hover{color:var(--gold)}
@@ -84,11 +84,43 @@
     
         .hero h1 span{display:inline-block;opacity:0;animation:letterIn 0.6s forwards}
         @keyframes letterIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+        .logo-text span{display:inline-block;opacity:0;animation:logoLetterIn 1.2s ease-out forwards}
+        @keyframes logoLetterIn{
+            0%{opacity:0;transform:translateY(12px);filter:blur(6px)}
+            100%{opacity:1;transform:translateY(0);filter:blur(0)}
+        }
+
+        
+        .hero h1 span{display:inline-block;white-space:pre}
+
+        .price-row{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid rgba(223,177,91,.1)}
+        .service-name{flex:1}
+        .price-actions{display:flex;align-items:center;gap:16px}
+        .btn-detalhes{margin:0}
 </style>
 </head>
 <body>
 <header>
-    <span class="logo-text">kaylopesnail</span>
+    <span class="logo-text" id="logoText">KAYLOPESNAIL</span>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  function animateLogo(){
+    const el=document.getElementById('logoText');
+    if(!el) return;
+    const text='KAYLOPESNAIL';
+    el.innerHTML='';
+    for(let i=0;i<text.length;i++){
+      const s=document.createElement('span');
+      s.textContent=text[i];
+      s.style.animationDelay=(i*0.05)+'s';
+      el.appendChild(s);
+    }
+  }
+  animateLogo();
+  setInterval(animateLogo,5000);
+});
+</script>
     <nav><ul>
         <li><a href="#inicio">Início</a></li>
         <li><a href="#sobre">Quem Sou Eu</a></li>
@@ -103,18 +135,26 @@
     <div style="position:relative;z-index:2">
     <h1 id="heroTitle">Transformando Unhas<br>em Obras</h1>
 <script>
-document.addEventListener('DOMContentLoaded',()=>{
-  const h=document.getElementById('heroTitle');
-  const text=h.innerHTML;
-  let html='', delay=0;
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(c==='<'){html+=text.slice(i);break;}
-    if(c===' '){html+=' ';continue;}
-    html+=`<span style="animation-delay:${delay}s">${c}</span>`;
-    delay+=0.04;
+document.addEventListener('DOMContentLoaded', function(){
+  function animateHero(){
+    var h = document.getElementById('heroTitle');
+    if(!h) return;
+    var lines = ['Transformando Unhas', 'em Obras'];
+    h.innerHTML = '';
+    var delay = 0;
+    lines.forEach(function(line, idx){
+      for(var i = 0; i < line.length; i++){
+        var s = document.createElement('span');
+        s.textContent = line[i] === ' ' ? '\u00A0' : line[i];
+        s.style.animationDelay = delay + 's';
+        h.appendChild(s);
+        delay += 0.04;
+      }
+      if(idx === 0) h.appendChild(document.createElement('br'));
+    });
   }
-  h.innerHTML=html;
+  animateHero();
+  setInterval(animateHero, 5000);
 });
 </script>
     <p>Especialista em alongamentos e unhas perfeitas. Eleve sua autoestima com um atendimento exclusivo e personalizado.</p>
@@ -150,6 +190,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="pricing-table" id="pricingTable"></div>
 </section>
 
+
 <section id="avaliacoes" class="reviews-section">
     <h2>O que dizem nossas clientes</h2>
     <div class="reviews-grid">
@@ -159,231 +200,158 @@ document.addEventListener('DOMContentLoaded',()=>{
     </div>
 </section>
 
-<div class="contact-buttons">
-    <a href="https://wa.me/5542998663126" class="contact-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-    <a href="https://instagram.com/kaylopesnail" class="contact-btn instagram"><i class="fab fa-instagram"></i> @kaylopesnail</a>
-    <a href="tel:+5542998663126" class="contact-btn phone"><i class="fas fa-phone"></i> (42) 99866-3126</a>
-    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Artemis+183+Chapada+Ponta+Grossa+PR" target="_blank" class="contact-btn location"><i class="fas fa-map-marker-alt"></i> Como Chegar</a>
-</div>
-
-<footer><p>&copy; 2026 <span style="color:var(--gold)">kaylopesnail</span> — Todos os direitos reservados.</p></footer>
-
-<button class="admin-toggle" onclick="abrirAdmin()">Admin</button>
-<div class="admin-panel" id="adminPanel">
-    <div id="loginBox">
-        <h3>Login Admin</h3>
-        <input type="password" id="senhaAdmin" placeholder="Senha">
-        <button onclick="fazerLogin()">Entrar</button>
-    </div>
-    <div id="painelConteudo" style="display:none">
-        <h3>Painel Admin</h3>
-        <button onclick="mostrarAba('descontos')">Descontos</button>
-        <button onclick="mostrarAba('agenda')" style="background:#444">Agenda</button>
-        <div id="abaDescontos">
-            <label>Serviço</label>
-            <select id="adminServico">
-                <option value="0">Esmaltação em Gel</option>
-                <option value="1">Banho de Gel</option>
-                <option value="2">Alongamento em Gel</option>
-                <option value="3">Alongamento na Fibra</option>
-                <option value="4">Manutenção</option>
-                <option value="5">Pé</option>
-                <option value="6">Mão</option>
-                <option value="7">Pé e Mão</option>
-                <option value="8">Sobrancelha</option>
-                <option value="9">Sobrancelha com Henna</option>
-            </select>
-            <input type="number" id="adminPreco" placeholder="Novo preço">
-            <button onclick="aplicarDesconto()">Aplicar Desconto</button>
-            <button onclick="removerDescontos()" style="background:#555">Remover Todos</button>
-        </div>
-        <div id="abaAgenda" style="display:none">
-            <h4 style="margin:12px 0 6px;color:var(--gold-light)">Agenda</h4>
-            <div id="calendario"></div>
-            <div id="horariosDia"></div>
-            <input type="text" id="nomeCliente" placeholder="Nome da cliente">
-            <input type="time" id="horaCliente">
-            <button onclick="salvarAgendamento()">Salvar Horário</button>
-        </div>
-        <button onclick="sairAdmin()" style="background:#666;margin-top:12px">Sair</button>
-    </div>
-</div>
-
-<script>
-const SENHA = "kaylopesnail24";
-const precos = [
-    {nome:"Esmaltação em Gel",valor:40},{nome:"Banho de Gel",valor:70},
-    {nome:"Alongamento em Gel",valor:100},{nome:"Alongamento na Fibra",valor:120},
-    {nome:"Manutenção do Alongamento",valor:70},{nome:"Pé",valor:35},
-    {nome:"Mão",valor:30},{nome:"Pé e Mão",valor:60},
-    {nome:"Sobrancelha",valor:20},{nome:"Sobrancelha com Henna",valor:30}
-];
-function safeGet(key, def){try{return JSON.parse(localStorage.getItem(key)||def);}catch(e){return JSON.parse(def);}}
-function safeSet(key, val){try{localStorage.setItem(key, JSON.stringify(val));}catch(e){}}
-function safeRemove(key){try{localStorage.removeItem(key);}catch(e){}}
-let descontos = safeGet('kayaneDescontos','{}');
-let agenda = safeGet('kayaneAgenda','{}');
-let logado = false;
-let diaSelecionado = null;
-
-function abrirAdmin(){
-    document.getElementById('adminPanel').classList.toggle('ativo');
-    if(!logado){
-        document.getElementById('loginBox').style.display='block';
-        document.getElementById('painelConteudo').style.display='none';
-    }
-}
-function fazerLogin(){
-    if(document.getElementById('senhaAdmin').value===SENHA){
-        logado=true;
-        document.getElementById('loginBox').style.display='none';
-        document.getElementById('painelConteudo').style.display='block';
-        renderCalendario();
-        if(Notification.permission!=='granted') Notification.requestPermission();
-    }else alert('Senha incorreta');
-}
-function sairAdmin(){
-    logado=false;
-    document.getElementById('adminPanel').classList.remove('ativo');
-    document.getElementById('senhaAdmin').value='';
-}
-function mostrarAba(aba){
-    document.getElementById('abaDescontos').style.display = aba==='descontos'?'block':'none';
-    document.getElementById('abaAgenda').style.display = aba==='agenda'?'block':'none';
-}
-function renderPrecos(){
-    const t=document.getElementById('pricingTable'); t.innerHTML='';
-    const links = ["esmaltacao-gel.html","banho-gel.html","alongamento-gel.html","alongamento-fibra.html","manutencao.html","pe.html","mao.html","pe-e-mao.html","sobrancelha.html","sobrancelha-henna.html"];
-    precos.forEach((p,i)=>{
-        const d=descontos[i];
-        const row=document.createElement('div'); row.className='price-row';
-        row.innerHTML = d 
-            ? `<span>${p.nome}<span class="promo-tag">PROMOÇÃO</span></span><span><span class="price-original">R$ ${p.valor}</span><span class="price-new">R$ ${d}</span> <a href="${links[i]}" class="btn-detalhes">Detalhes</a></span>`
-            : `<span>${p.nome}</span><span class="price-new">R$ ${p.valor} <a href="${links[i]}" class="btn-detalhes">Detalhes</a></span>`;
-        t.appendChild(row);
-    });
-    document.querySelectorAll('.price-row,.review-card').forEach(el=>{
-        el.onmousemove=e=>{
-            const r=el.getBoundingClientRect();
-            const x=e.clientX-r.left, y=e.clientY-r.top;
-            el.style.transform=`perspective(800px) rotateX(${(y-r.height/2)/18}deg) rotateY(${(r.width/2-x)/18}deg) scale(1.02)`;
-        };
-        el.onmouseleave=()=>el.style.transform='';
-    });
-}
-function aplicarDesconto(){
-    if(!logado)return;
-    const i=document.getElementById('adminServico').value;
-    const v=document.getElementById('adminPreco').value;
-    if(!v)return alert('Digite o preço');
-    descontos[i]=parseInt(v);
-    safeSet('kayaneDescontos', descontos);
-    renderPrecos();
-}
-function removerDescontos(){
-    if(!logado)return;
-    descontos={}; safeRemove('kayaneDescontos'); renderPrecos();
-}
-function renderCalendario(){
-    const hoje=new Date(2026,11,21); // 21/12/2026
-    const cal=document.getElementById('calendario');
-    cal.innerHTML='<div style="grid-column:span 7;text-align:center;margin-bottom:6px;color:var(--gold-light)">Dezembro 2026</div>';
-    const grid=document.createElement('div'); grid.className='cal-grid';
-    for(let d=1;d<=31;d++){
-        const div=document.createElement('div'); div.className='cal-day';
-        if(d===21) div.classList.add('hoje');
-        div.textContent=d;
-        div.onclick=()=>selecionarDia(d);
-        grid.appendChild(div);
-    }
-    cal.appendChild(grid);
-}
-function selecionarDia(d){
-    diaSelecionado=`2026-12-${String(d).padStart(2,'0')}`;
-    const lista=agenda[diaSelecionado]||[];
-    const div=document.getElementById('horariosDia');
-    div.innerHTML=`<strong>Dia ${d}/12</strong>`;
-    if(lista.length===0) div.innerHTML+='<p style="color:#888;font-size:.85rem">Nenhum horário</p>';
-    else lista.forEach(h=>div.innerHTML+=`<div class="horario-slot"><span>${h.hora} - ${h.nome}</span></div>`);
-}
-function salvarAgendamento(){
-    if(!logado||!diaSelecionado)return alert('Selecione um dia');
-    const nome=document.getElementById('nomeCliente').value.trim();
-    const hora=document.getElementById('horaCliente').value;
-    if(!nome||!hora)return alert('Preencha nome e hora');
-    if(!agenda[diaSelecionado]) agenda[diaSelecionado]=[];
-    agenda[diaSelecionado].push({nome,hora});
-    safeSet('kayaneAgenda', agenda);
-    selecionarDia(parseInt(diaSelecionado.split('-')[2]));
-    document.getElementById('nomeCliente').value='';
-    alert('Horário salvo!');
-}
-setInterval(()=>{
-    if(Notification.permission!=='granted')return;
-    const agora=new Date();
-    const chave=`${agora.getFullYear()}-${String(agora.getMonth()+1).padStart(2,'0')}-${String(agora.getDate()).padStart(2,'0')}`;
-    const horarios=agenda[chave]||[];
-    const hh=String(agora.getHours()).padStart(2,'0')+':'+String(agora.getMinutes()).padStart(2,'0');
-    horarios.forEach(h=>{
-        if(h.hora===hh && !h.notificado){
-            new Notification('Kaylopesnail',{body:`Horário de ${h.nome} agora!`});
-            h.notificado=true;
-            safeSet('kayaneAgenda', agenda);
-        }
-    });
-},30000);
-renderPrecos();
-</script>
-
 <script>
 (function(){
   const canvas = document.getElementById('snowCanvas');
   if(!canvas) return;
   const ctx = canvas.getContext('2d');
-  let W, H, flakes = [];
-  const color = '#ECFF4BAB';
+  let W, H;
+  const flakes = [];
+  const count = 120;
+
   function resize(){
     W = canvas.width = canvas.offsetWidth;
     H = canvas.height = canvas.offsetHeight;
-    flakes = [];
-    for(let i=0;i<160;i++){
+  }
+
+  function init(){
+    flakes.length = 0;
+    for(let i=0;i<count;i++){
       flakes.push({
         x: Math.random()*W,
         y: Math.random()*H,
-        r: Math.random()*3+1,
-        vy: Math.random()*1.8+0.6,
-        vx: Math.random()*0.8-0.4,
+        r: Math.random()*2.5+1,
+        vy: Math.random()*1.5+0.5,
+        vx: Math.random()*0.6-0.3,
         phase: Math.random()*Math.PI*2,
         alpha: Math.random()*0.6+0.3
       });
     }
   }
+
   function draw(){
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle = color;
     flakes.forEach(f=>{
       ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = '#ECFF4BAB';
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
       ctx.fill();
     });
     ctx.globalAlpha = 1;
   }
+
   function loop(){
     flakes.forEach(f=>{
       f.y += f.vy;
-      f.x += f.vx + Math.sin(Date.now()*0.001 + f.phase)*0.4;
-      if(f.y > H) { f.y = -5; f.x = Math.random()*W; }
+      f.x += f.vx + Math.sin(Date.now()*0.001 + f.phase)*0.3;
+      if(f.y > H){ f.y = -5; f.x = Math.random()*W; }
       if(f.x > W) f.x = 0;
       if(f.x < 0) f.x = W;
     });
     draw();
     requestAnimationFrame(loop);
   }
+
   window.addEventListener('resize', resize);
   resize();
+  init();
   loop();
 })();
+</script>
+
+
+<script>
+const servicos = [
+  {nome:'Esmaltação em Gel', preco:'R$ 45', link:'esmaltacao-gel.html'},
+  {nome:'Banho de Gel', preco:'R$ 55', link:'banho-gel.html'},
+  {nome:'Alongamento em Gel', preco:'R$ 90', link:'alongamento-gel.html'},
+  {nome:'Alongamento em Fibra', preco:'R$ 100', link:'alongamento-fibra.html'},
+  {nome:'Manutenção', preco:'R$ 50', link:'manutencao.html'},
+  {nome:'Pé', preco:'R$ 40', link:'pe.html'},
+  {nome:'Mão', preco:'R$ 40', link:'mao.html'},
+  {nome:'Pé e Mão', preco:'R$ 70', link:'pe-e-mao.html'},
+  {nome:'Sobrancelha', preco:'R$ 25', link:'sobrancelha.html'},
+  {nome:'Sobrancelha com Henna', preco:'R$ 35', link:'sobrancelha-henna.html'}
+];
+
+function renderPrecos(){
+  const table = document.getElementById('pricingTable');
+  if(!table) return;
+  table.innerHTML = servicos.map(s => `
+    <div class="price-row">
+      <span class="service-name">${s.nome}</span>
+      <div class="price-actions">
+        <a href="${s.link}" class="btn-detalhes">Detalhes</a>
+        <span class="price-new">${s.preco}</span>
+      </div>
+    </div>
+  `).join('');
+}
+renderPrecos();
+</script>
+
+
+
+
+
+
+
+
+<section style="padding:60px 20px;background:#050505;text-align:center">
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto">
+        <a href="https://wa.me/5542998663126" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:#25D366;color:#fff;border-radius:30px;font-weight:600;text-decoration:none;font-size:0.95rem">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+        <a href="https://instagram.com/kaylopesnail" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border-radius:30px;font-weight:600;text-decoration:none;font-size:0.95rem">
+            <i class="fab fa-instagram"></i> @kaylopesnail
+        </a>
+        <a href="tel:+5542998663126" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1.5px solid #dfb15b;color:#dfb15b;border-radius:30px;font-weight:600;text-decoration:none;font-size:0.95rem">
+            <i class="fas fa-phone"></i> (42) 99866-3126
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Artemis+183+Chapada+Ponta+Grossa" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:1.5px solid #4da3ff;color:#4da3ff;border-radius:30px;font-weight:600;text-decoration:none;font-size:0.95rem">
+            <i class="fas fa-map-marker-alt"></i> Como Chegar
+        </a>
+    </div>
+</section>
+
+<footer style="background:#050505;padding:30px 20px;text-align:center;color:#b5b5b5;border-top:1px solid rgba(223,177,91,.15)"><p>&copy; 2026 <span style="color:#f3d48c">Kaylopesnail</span> — Todos os direitos reservados.</p></footer>
+
+<button class="admin-toggle" onclick="toggleAdmin()">Admin</button>
+<div class="admin-panel" id="adminPanel">
+    <div id="loginBox">
+        <h3>Login Admin</h3>
+        <input type="password" id="senhaAdmin" placeholder="Senha">
+        <button onclick="fazerLogin()">Entrar</button>
+    </div>
+    <div id="painelControle" style="display:none">
+        <h3>Painel de Controle</h3>
+        <p style="color:#aaa;font-size:0.85rem;margin-bottom:10px">Descontos e agenda em breve</p>
+        <button onclick="sairAdmin()">Sair</button>
+    </div>
+</div>
+
+<script>
+let logado = false;
+function toggleAdmin(){
+    document.getElementById('adminPanel').classList.toggle('ativo');
+}
+function fazerLogin(){
+    const senha = document.getElementById('senhaAdmin').value;
+    if(senha === 'kaylopesnail24'){
+        logado = true;
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('painelControle').style.display = 'block';
+    } else {
+        alert('Senha incorreta');
+    }
+}
+function sairAdmin(){
+    logado = false;
+    document.getElementById('loginBox').style.display = 'block';
+    document.getElementById('painelControle').style.display = 'none';
+    document.getElementById('senhaAdmin').value = '';
+}
 </script>
 
 </body>
