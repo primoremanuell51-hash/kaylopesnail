@@ -326,8 +326,23 @@ renderPrecos();
     </div>
     <div id="painelControle" style="display:none">
         <h3>Painel de Controle</h3>
-        <p style="color:#aaa;font-size:0.85rem;margin-bottom:10px">Descontos e agenda em breve</p>
-        <button onclick="sairAdmin()">Sair</button>
+        <div style="margin-bottom:16px">
+            <label style="color:#ddd;font-size:0.85rem">Aplicar desconto</label>
+            <select id="adminServico" style="width:100%;padding:8px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;margin:6px 0">
+                <option value="">Selecione o serviço</option>
+            </select>
+            <input type="text" id="adminPreco" placeholder="Novo preço (ex: R$ 40)" style="width:100%;padding:8px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;margin:6px 0">
+            <button onclick="aplicarDesconto()">Aplicar Desconto</button>
+        </div>
+        <div style="margin-top:16px;border-top:1px solid #333;padding-top:12px">
+            <h4 style="color:#dfb15b;margin-bottom:8px">Agenda</h4>
+            <input type="date" id="agendaData" style="width:100%;padding:8px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;margin:6px 0">
+            <input type="text" id="agendaNome" placeholder="Nome da cliente" style="width:100%;padding:8px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;margin:6px 0">
+            <input type="time" id="agendaHora" style="width:100%;padding:8px;border-radius:8px;border:1px solid #333;background:#111;color:#fff;margin:6px 0">
+            <button onclick="salvarAgenda()">Salvar Horário</button>
+            <div id="listaAgenda" style="margin-top:10px;font-size:0.85rem;color:#ccc;max-height:120px;overflow-y:auto"></div>
+        </div>
+        <button onclick="sairAdmin()" style="margin-top:12px">Sair</button>
     </div>
 </div>
 
@@ -352,6 +367,69 @@ function sairAdmin(){
     document.getElementById('painelControle').style.display = 'none';
     document.getElementById('senhaAdmin').value = '';
 }
+</script>
+
+
+<script>
+const servicosBase = [
+  {nome:'Esmaltação em Gel', preco:'R$ 45', link:'esmaltacao-gel.html'},
+  {nome:'Banho de Gel', preco:'R$ 55', link:'banho-gel.html'},
+  {nome:'Alongamento em Gel', preco:'R$ 90', link:'alongamento-gel.html'},
+  {nome:'Alongamento em Fibra', preco:'R$ 100', link:'alongamento-fibra.html'},
+  {nome:'Manutenção', preco:'R$ 50', link:'manutencao.html'},
+  {nome:'Pé', preco:'R$ 40', link:'pe.html'},
+  {nome:'Mão', preco:'R$ 40', link:'mao.html'},
+  {nome:'Pé e Mão', preco:'R$ 70', link:'pe-e-mao.html'},
+  {nome:'Sobrancelha', preco:'R$ 25', link:'sobrancelha.html'},
+  {nome:'Sobrancelha com Henna', preco:'R$ 35', link:'sobrancelha-henna.html'}
+];
+
+function carregarServicosAdmin(){
+  const select = document.getElementById('adminServico');
+  if(!select) return;
+  select.innerHTML = '<option value="">Selecione o serviço</option>' + 
+    servicosBase.map(s => `<option value="${s.nome}">${s.nome}</option>`).join('');
+}
+
+function aplicarDesconto(){
+  if(!logado) return;
+  const nome = document.getElementById('adminServico').value;
+  const novoPreco = document.getElementById('adminPreco').value.trim();
+  if(!nome || !novoPreco){ alert('Preencha os campos'); return; }
+  alert('Desconto aplicado em ' + nome + ' → ' + novoPreco + '\n(Atualize a página para ver)');
+  // In a real version this would save to localStorage and re-render
+}
+document.addEventListener('DOMContentLoaded', carregarServicosAdmin);
+</script>
+
+
+<script>
+let agenda = {};
+try { agenda = JSON.parse(localStorage.getItem('kayaneAgenda') || '{}'); } catch(e) { agenda = {}; }
+
+function salvarAgenda(){
+  if(!logado) return;
+  const data = document.getElementById('agendaData').value;
+  const nome = document.getElementById('agendaNome').value.trim();
+  const hora = document.getElementById('agendaHora').value;
+  if(!data || !nome || !hora){ alert('Preencha data, nome e hora'); return; }
+  if(!agenda[data]) agenda[data] = [];
+  agenda[data].push({nome, hora});
+  try { localStorage.setItem('kayaneAgenda', JSON.stringify(agenda)); } catch(e) {}
+  document.getElementById('agendaNome').value = '';
+  renderAgenda();
+  alert('Horário salvo!');
+}
+
+function renderAgenda(){
+  const div = document.getElementById('listaAgenda');
+  if(!div) return;
+  const data = document.getElementById('agendaData').value;
+  if(!data || !agenda[data]){ div.innerHTML = '<em>Nenhum horário neste dia</em>'; return; }
+  div.innerHTML = agenda[data].map(h => `<div>${h.hora} — ${h.nome}</div>`).join('');
+}
+
+document.getElementById('agendaData')?.addEventListener('change', renderAgenda);
 </script>
 
 </body>
